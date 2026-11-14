@@ -103,7 +103,7 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
           {
             label: modeLabels[colorMode].en,
             data: values,
-            backgroundColor: '#7c5c2e',
+            backgroundColor: '#1e3a8a',
             borderRadius: 2,
           },
         ],
@@ -113,8 +113,8 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#8a856d', font: { size: 10 } }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: '#8a856d', font: { family: 'monospace', size: 10 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+          x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: '#64748b', font: { family: 'monospace', size: 10 } }, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
         },
       },
     };
@@ -134,7 +134,7 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
               selectedStateData.statusTotals.not_started,
               selectedStateData.statusTotals.misleading,
             ],
-            backgroundColor: ['#7c5c2e', '#9b7440', '#5c5d4d', '#8a856d'],
+            backgroundColor: ['#059669', '#d97706', '#64748b', '#dc2626'],
             borderWidth: 0,
           },
         ],
@@ -142,7 +142,7 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' as const, labels: { color: '#8a856d', font: { size: 10 } } } },
+        plugins: { legend: { position: 'bottom' as const, labels: { color: '#64748b', font: { size: 10 } } } },
       },
     };
   }, [language, selectedStateData]);

@@ -97,7 +97,7 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'Promise vs Execution',
           data: comparisonRows.map((item) => item.metrics.promise_vs_execution.score_pct),
-          backgroundColor: '#7c5c2e',
+          backgroundColor: '#1e3a8a',
           borderRadius: 2,
         },
       ],
@@ -107,8 +107,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+        x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#64748b', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
       },
     },
   };
@@ -120,7 +120,7 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'Work vs Impact',
           data: comparisonRows.map((item) => item.metrics.work_vs_impact.score_pct),
-          backgroundColor: '#9b7440',
+          backgroundColor: '#2563eb',
           borderRadius: 2,
         },
       ],
@@ -130,8 +130,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+        x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#64748b', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
       },
     },
   };
@@ -143,7 +143,7 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'MPLAD utilization %',
           data: comparisonRows.map((item) => item.budget.pct),
-          backgroundColor: '#5c5d4d',
+          backgroundColor: '#0284c7',
           borderRadius: 2,
         },
       ],
@@ -153,8 +153,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+        x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#64748b', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
       },
     },
   };

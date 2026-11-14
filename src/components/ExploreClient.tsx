@@ -9,8 +9,7 @@ import { translate } from '@/lib/i18n';
 import IndiaMap from '@/components/IndiaMap';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Table,
   TableBody,
@@ -104,7 +103,8 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
           {
             label: modeLabels[colorMode].en,
             data: values,
-            backgroundColor: '#0f172a',
+            backgroundColor: '#7c5c2e',
+            borderRadius: 2,
           },
         ],
       },
@@ -113,8 +113,8 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#475569' }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: '#475569' } },
+          x: { ticks: { color: '#8a856d', font: { size: 10 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: '#8a856d', font: { family: 'monospace', size: 10 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
         },
       },
     };
@@ -134,7 +134,7 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
               selectedStateData.statusTotals.not_started,
               selectedStateData.statusTotals.misleading,
             ],
-            backgroundColor: ['#059669', '#d97706', '#64748b', '#b42318'],
+            backgroundColor: ['#7c5c2e', '#9b7440', '#5c5d4d', '#8a856d'],
             borderWidth: 0,
           },
         ],
@@ -142,156 +142,124 @@ export default function ExploreClient({ constituencies }: ExploreClientProps) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' as const } },
+        plugins: { legend: { position: 'bottom' as const, labels: { color: '#8a856d', font: { size: 10 } } } },
       },
     };
   }, [language, selectedStateData]);
 
   return (
-    <div className="container py-8">
-      <div className="mb-6 space-y-3">
+    <div className="container py-8 space-y-8">
+      {/* ── Editorial Header ── */}
+      <section className="border-b border-border pb-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">State atlas</Badge>
-          <Badge variant="secondary" className="bg-slate-100 text-slate-700">Last updated: 15 Jul 2026</Badge>
+          <Badge variant="outline" className="font-mono text-xs uppercase tracking-wider">State atlas</Badge>
+          <span className="font-mono text-xs text-muted-foreground ml-auto">Last updated: 15 Jul 2026</span>
         </div>
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+        <h1 className="text-3xl sm:text-4xl font-serif font-semibold tracking-tight text-foreground">
           {language === 'hi' ? 'भारत मानचित्र एटलस' : language === 'ta' ? 'இந்தியா வரைபட அட்லஸ்' : 'India map atlas'}
-        </h2>
-        <p className="max-w-3xl text-sm text-slate-600">
+        </h1>
+        <p className="max-w-3xl text-sm text-muted-foreground leading-relaxed">
           {language === 'hi'
             ? 'मानचित्र पर राज्यों को चुनें और साथ में सार्वजनिक रिकॉर्ड, निष्पादन दर, और बजट उपयोग को देखें।'
             : language === 'ta'
               ? 'வரைபடத்தில் மாநிலங்களைத் தேர்ந்தெடுத்து பொது பதிவுகள், செயலாக்கம் மற்றும் பட்ஜெட் பயன்பாட்டைப் பார்க்கவும்.'
               : 'Select a state on the map and review public records, delivery rates, and budget utilization alongside it.'}
         </p>
-      </div>
+      </section>
 
-      <Tabs value={colorMode} onValueChange={(value) => setColorMode(value as ColorMode)} className="mb-6">
-        <TabsList className="h-auto flex-wrap justify-start bg-slate-100 p-1">
+      {/* ── Metric Mode Switcher ── */}
+      <Tabs value={colorMode} onValueChange={(value) => setColorMode(value as ColorMode)}>
+        <TabsList className="font-mono text-xs">
           <TabsTrigger value="execution">{modeLabels.execution.en}</TabsTrigger>
           <TabsTrigger value="budget">{modeLabels.budget.en}</TabsTrigger>
           <TabsTrigger value="density">{modeLabels.density.en}</TabsTrigger>
         </TabsList>
       </Tabs>
 
+      {/* ── Map and Detail Panel ── */}
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <Card className="border-slate-200 shadow-sm">
-          <CardContent className="p-4">
-            <IndiaMap
-              constituencyData={constituencies}
-              colorMode={colorMode}
-              onStateSelect={(stateName) => setSelectedState((current) => (current === stateName ? null : stateName))}
-              selectedState={selectedState}
-            />
-          </CardContent>
-        </Card>
+        <div className="border border-border p-4 rounded bg-card/30">
+          <IndiaMap
+            constituencyData={constituencies}
+            colorMode={colorMode}
+            onStateSelect={(stateName) => setSelectedState((current) => (current === stateName ? null : stateName))}
+            selectedState={selectedState}
+          />
+        </div>
 
         <div className="space-y-6">
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-slate-950">State reading</CardTitle>
-              <CardDescription>
+          <div className="border border-border p-5 rounded bg-card/40 space-y-3">
+            <div className="border-b border-border pb-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Comparative Ranking</span>
+              <h3 className="text-base font-serif font-semibold text-foreground mt-0.5">State delivery index</h3>
+              <p className="text-xs text-muted-foreground">
                 {colorMode === 'budget'
                   ? 'Top states by MPLAD utilization.'
                   : colorMode === 'density'
                     ? 'Tracked constituency density by state.'
                     : 'Top states by promise delivery rate.'}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="h-72">
-                <Bar data={aggregateChart.data as any} options={aggregateChart.options as any} />
-              </div>
-            </CardContent>
-          </Card>
+              </p>
+            </div>
+            <div className="h-64">
+              <Bar data={aggregateChart.data as any} options={aggregateChart.options as any} />
+            </div>
+          </div>
 
           {selectedStateData ? (
-            <Card className="border-slate-200 shadow-sm">
-              <CardHeader className="space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="text-xl text-slate-950">{selectedState}</CardTitle>
-                  <Button variant="outline" size="sm" onClick={() => setSelectedState(null)}>
-                    Reset selection
-                  </Button>
+            <div className="border border-border p-5 rounded bg-card/40 space-y-4">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">State Focus</span>
+                  <h3 className="text-xl font-serif font-semibold text-foreground mt-0.5">{selectedState}</h3>
+                  <p className="text-xs text-muted-foreground font-mono">
+                    {selectedStateData.items.length} constituencies · {selectedStateData.totalPromises} claims
+                  </p>
                 </div>
-                <CardDescription>
-                  {selectedStateData.items.length} constituencies · {selectedStateData.totalPromises} promises
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center">
-                    <div className="text-2xl font-semibold text-slate-950">{selectedStateData.avgExec}%</div>
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Execution</div>
+                <Button variant="outline" size="sm" onClick={() => setSelectedState(null)} className="font-mono text-xs">
+                  Reset
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="border border-border p-3 rounded bg-background/50 text-center">
+                  <div className="text-2xl font-mono font-semibold text-foreground">{selectedStateData.avgExec}%</div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">Execution</div>
+                </div>
+                <div className="border border-border p-3 rounded bg-background/50 text-center">
+                  <div className="text-2xl font-mono font-semibold text-foreground">{selectedStateData.avgImpact}%</div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mt-0.5">Impact</div>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Claim status breakdown</h4>
+                <div className="h-56">
+                  {selectedStateChart ? <Doughnut data={selectedStateChart.data as any} options={selectedStateChart.options as any} /> : null}
+                </div>
+              </div>
+
+              <div className="p-3 border border-border rounded font-mono text-xs text-muted-foreground">
+                MPLAD audited: ₹{selectedStateData.totalBudgetSpent} / ₹{selectedStateData.totalBudget} Cr
+              </div>
+
+              <div className="border border-border rounded divide-y divide-border">
+                {selectedStateData.items.map((item) => (
+                  <div key={item.id} className="p-3 flex items-center justify-between hover:bg-muted/40 transition-colors">
+                    <div>
+                      <div className="font-serif font-semibold text-sm text-foreground">{item.name}</div>
+                      <div className="text-xs text-muted-foreground">{item.representative} · {item.party}</div>
+                    </div>
+                    <Button asChild size="sm" variant="outline" className="font-mono text-xs">
+                      <Link href={`/constituency/${item.id}`}>{item.metrics?.promise_vs_execution?.score_pct ?? 0}% ↗</Link>
+                    </Button>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-center">
-                    <div className="text-2xl font-semibold text-slate-950">{selectedStateData.avgImpact}%</div>
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Impact</div>
-                  </div>
-                </div>
-                <div className="rounded-lg border border-slate-200 p-4">
-                  <div className="mb-3 text-sm font-semibold text-slate-950">Promise status mix</div>
-                  <div className="h-64">
-                    {selectedStateChart ? <Doughnut data={selectedStateChart.data as any} options={selectedStateChart.options as any} /> : null}
-                  </div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
-                  MPLAD budget: ₹{selectedStateData.totalBudgetSpent} / ₹{selectedStateData.totalBudget} Cr
-                </div>
-                <div className="max-h-72 overflow-auto rounded-lg border border-slate-200">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Constituency</TableHead>
-                        <TableHead>Score</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {selectedStateData.items.map((item) => (
-                        <TableRow key={item.id}>
-                          <TableCell>
-                            <div className="font-medium text-slate-950">{item.name}</div>
-                            <div className="text-xs text-slate-500">{item.representative} · {item.party}</div>
-                          </TableCell>
-                          <TableCell>
-                            <Button asChild size="sm" variant="outline">
-                              <Link href={`/constituency/${item.id}`}>{item.metrics?.promise_vs_execution?.score_pct ?? 0}%</Link>
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </CardContent>
-            </Card>
+                ))}
+              </div>
+            </div>
           ) : (
-            <Card className="border-slate-200 shadow-sm">
-              <CardHeader>
-                <CardTitle className="text-xl text-slate-950">States in record</CardTitle>
-                <CardDescription>Select a state on the map to open an aggregated record.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="max-h-80 space-y-3 overflow-auto pr-1">
-                  {stateSummaries.map((row) => (
-                    <button
-                      key={row.state}
-                      type="button"
-                      onClick={() => setSelectedState(row.state)}
-                      className="w-full rounded-lg border border-slate-200 bg-white p-3 text-left transition hover:border-slate-300 hover:bg-slate-50"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div>
-                          <div className="font-medium text-slate-950">{row.state}</div>
-                          <div className="text-xs text-slate-500">{row.items.length} constituencies · {row.totalPromises} promises</div>
-                        </div>
-                        <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">{row.avgExec}%</Badge>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="border border-border p-6 rounded text-center text-xs text-muted-foreground font-mono">
+              Click any state on the map to review state-level aggregates and constituencies.
+            </div>
           )}
         </div>
       </div>

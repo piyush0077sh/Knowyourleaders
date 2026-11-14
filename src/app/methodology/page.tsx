@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export const metadata: Metadata = {
@@ -82,160 +81,161 @@ const scoringRows = [
 
 export default function MethodologyPage() {
   return (
-    <div className="container py-10 space-y-8">
-      <section className="grid gap-6 lg:grid-cols-[1.4fr_0.9fr]">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                Smart India Movement
-              </Badge>
-              <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                Methodology
-              </Badge>
-              <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-                Last updated: 15 Jul 2026
-              </Badge>
-            </div>
-            <CardTitle className="text-3xl tracking-tight text-slate-950">Data audit standards</CardTitle>
-            <CardDescription className="max-w-3xl text-base text-slate-600">
+    <div className="container py-8 space-y-10">
+      {/* ── Editorial Header ── */}
+      <section className="border-b border-border pb-8 space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="font-mono text-xs uppercase tracking-wider">
+            Smart India Movement
+          </Badge>
+          <Badge variant="secondary" className="font-mono text-xs uppercase tracking-wider">
+            Audit Documentation
+          </Badge>
+          <span className="font-mono text-xs text-muted-foreground ml-auto">
+            Updated: 15 Jul 2026
+          </span>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+          <div className="space-y-3">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Index · Audit Standards
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-serif font-semibold tracking-tight text-foreground">
+              Data audit standards & source policy
+            </h1>
+            <p className="max-w-2xl text-sm text-muted-foreground leading-relaxed">
               Know Your Leaders uses source-linked public records, a documented verification SLA, and transparent scoring rules.
-              Every public claim is expected to resolve back to an official portal, filing, or archived record.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            <Button asChild variant="secondary">
-              <Link href="/">Return home</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/compare">Compare MPs</Link>
-            </Button>
-            <Button asChild variant="ghost">
-              <a href="https://smart-india-movement.vercel.app/" target="_blank" rel="noreferrer">
-                Smart India Movement
-              </a>
-            </Button>
-          </CardContent>
-        </Card>
+              Every public claim is expected to resolve back to an official portal, statutory filing, or archived parliamentary record.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild variant="outline" size="sm" className="font-mono text-xs">
+                <Link href="/">← Return to register</Link>
+              </Button>
+              <Button asChild variant="ghost" size="sm" className="font-mono text-xs text-muted-foreground hover:text-foreground">
+                <a href="https://smart-india-movement.vercel.app/" target="_blank" rel="noreferrer">
+                  Smart India Movement ↗
+                </a>
+              </Button>
+            </div>
+          </div>
 
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Verification SLA</CardTitle>
-            <CardDescription>How long source-backed records may remain live before re-checking.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Signal</TableHead>
-                  <TableHead>Target</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell className="font-medium">Published record</TableCell>
-                  <TableCell>Within 30 days</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">Factual correction</TableCell>
-                  <TableCell>Reviewed within 48 hours</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">Source conflict</TableCell>
-                  <TableCell>Escalated for manual review</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+          <div className="border border-border p-5 rounded bg-card/40 space-y-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Verification SLA</span>
+            <div className="divide-y divide-border text-xs">
+              <div className="flex justify-between py-2">
+                <span className="text-muted-foreground">Published record review</span>
+                <span className="font-mono text-foreground">Every 30 days</span>
+              </div>
+              <div className="flex justify-between py-2">
+                <span className="text-muted-foreground">Factual correction response</span>
+                <span className="font-mono text-foreground">Within 48 hours</span>
+              </div>
+              <div className="flex justify-between py-2">
+                <span className="text-muted-foreground">Conflict resolution</span>
+                <span className="font-mono text-foreground">Independent audit review</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Source register</CardTitle>
-            <CardDescription>Primary portals used to verify constituency records.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Source</TableHead>
-                  <TableHead>Purpose</TableHead>
-                  <TableHead>Cadence</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {sourceRows.map((row) => (
-                  <TableRow key={row.source}>
-                    <TableCell className="font-medium text-slate-950">
-                      <a href={row.href} target="_blank" rel="noreferrer" className="hover:underline">
-                        {row.source}
-                      </a>
-                    </TableCell>
-                    <TableCell>{row.purpose}</TableCell>
-                    <TableCell>{row.cadence}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+      {/* ── Section 01: Sources ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 01 · Statutory Sources
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            4 official portals
+          </span>
+        </div>
 
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Confidence tiers</CardTitle>
-            <CardDescription>How each claim is classified before it appears on the site.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Tier</TableHead>
-                  <TableHead>Criteria</TableHead>
-                  <TableHead>Meaning</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {tierRows.map((row) => (
-                  <TableRow key={row.tier}>
-                    <TableCell className="font-medium text-slate-950">{row.tier}</TableCell>
-                    <TableCell>{row.criteria}</TableCell>
-                    <TableCell>{row.confidence}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </section>
-
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-xl text-slate-950">Scoring formulas</CardTitle>
-          <CardDescription>Transparent aggregation rules used across dashboard and comparison views.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Metric</TableHead>
-                <TableHead>Formula</TableHead>
-                <TableHead>Output</TableHead>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="font-mono text-xs">Source</TableHead>
+              <TableHead className="font-mono text-xs">Purpose</TableHead>
+              <TableHead className="font-mono text-xs">Cadence</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {sourceRows.map((row) => (
+              <TableRow key={row.source}>
+                <TableCell className="font-medium text-foreground">
+                  <a href={row.href} target="_blank" rel="noreferrer" className="hover:text-accent underline underline-offset-2">
+                    {row.source} ↗
+                  </a>
+                </TableCell>
+                <TableCell className="text-muted-foreground text-xs">{row.purpose}</TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">{row.cadence}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {scoringRows.map((row) => (
-                <TableRow key={row.metric}>
-                  <TableCell className="font-medium text-slate-950">{row.metric}</TableCell>
-                  <TableCell>{row.formula}</TableCell>
-                  <TableCell>{row.output}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+            ))}
+          </TableBody>
+        </Table>
+      </section>
+
+      {/* ── Section 02: Confidence Tiers ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 02 · Evidence Confidence Tiers
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Tiers A to C
+          </span>
+        </div>
+
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="font-mono text-xs">Tier</TableHead>
+              <TableHead className="font-mono text-xs">Criteria</TableHead>
+              <TableHead className="font-mono text-xs">Confidence Meaning</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {tierRows.map((row) => (
+              <TableRow key={row.tier}>
+                <TableCell className="font-mono font-semibold text-foreground">{row.tier}</TableCell>
+                <TableCell className="text-xs text-foreground">{row.criteria}</TableCell>
+                <TableCell className="text-xs text-muted-foreground">{row.confidence}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </section>
+
+      {/* ── Section 03: Formulas ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 03 · Scoring Formulas
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Transparent metrics
+          </span>
+        </div>
+
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="font-mono text-xs">Metric</TableHead>
+              <TableHead className="font-mono text-xs">Formula</TableHead>
+              <TableHead className="font-mono text-xs">Interpretation</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {scoringRows.map((row) => (
+              <TableRow key={row.metric}>
+                <TableCell className="font-medium text-foreground">{row.metric}</TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">{row.formula}</TableCell>
+                <TableCell className="text-xs text-foreground">{row.output}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </section>
     </div>
   );
 }

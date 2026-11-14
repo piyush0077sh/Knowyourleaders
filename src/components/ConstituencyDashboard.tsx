@@ -11,15 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 interface ConstituencyDashboardProps {
   initialData: any[];
@@ -32,23 +24,6 @@ const statusLabel = (status: string, language: string) => {
   if (status === 'in_progress') return translate('legend.inProgress', language);
   if (status === 'not_started') return translate('legend.notStarted', language);
   return translate('legend.misleading', language);
-};
-
-const statusBadgeClass = (status: string) => {
-  if (status === 'done') return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-  if (status === 'in_progress') return 'border-amber-200 bg-amber-50 text-amber-700';
-  if (status === 'not_started') return 'border-slate-200 bg-slate-100 text-slate-700';
-  return 'border-rose-200 bg-rose-50 text-rose-700';
-};
-
-const partyBadgeClass = (party: string) => {
-  const key = party?.toUpperCase();
-  if (key.includes('BJP')) return 'border-orange-200 bg-orange-50 text-orange-700';
-  if (key.includes('INC')) return 'border-blue-200 bg-blue-50 text-blue-700';
-  if (key.includes('TMC') || key.includes('AITC')) return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-  if (key.includes('DMK')) return 'border-red-200 bg-red-50 text-red-700';
-  if (key.includes('SP')) return 'border-cyan-200 bg-cyan-50 text-cyan-700';
-  return 'border-slate-200 bg-slate-50 text-slate-700';
 };
 
 const formatParty = (party: string) => party || 'Independent';
@@ -131,7 +106,8 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
           {
             label: 'Delivery rate %',
             data: rows.map((row) => row.value),
-            backgroundColor: '#0f172a',
+            backgroundColor: '#7c5c2e',
+            borderRadius: 2,
           },
         ],
       },
@@ -140,8 +116,8 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#475569' }, grid: { display: false } },
-          y: { beginAtZero: true, max: 100, ticks: { color: '#475569' } },
+          x: { ticks: { color: '#8a856d', font: { family: 'inherit', size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128, 128, 128, 0.1)' } },
         },
       },
     };
@@ -168,7 +144,7 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
           {
             label: 'Average execution %',
             data: rows.map((row) => row.value),
-            backgroundColor: ['#0f172a', '#475569', '#94a3b8', '#cbd5e1', '#1e293b'],
+            backgroundColor: ['#7c5c2e', '#9b7440', '#5c5d4d', '#3d3e32', '#8a856d'],
             borderWidth: 0,
           },
         ],
@@ -177,7 +153,10 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom' as const },
+          legend: {
+            position: 'bottom' as const,
+            labels: { color: '#8a856d', font: { size: 11 } },
+          },
         },
       },
     };
@@ -221,71 +200,59 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
   };
 
   return (
-    <div className="space-y-8 py-6">
-      <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                Read the record
-              </Badge>
-              <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-                Source-linked constituency views
-              </Badge>
-            </div>
-            <CardTitle className="text-2xl text-slate-950">What the current record shows</CardTitle>
-            <CardDescription className="max-w-2xl text-sm text-slate-600">
-              Use the search panel, filters, charts, and register together. The goal is to make the evidence easy to read before opening any individual constituency.
-            </CardDescription>
-          </CardHeader>
-        </Card>
+    <div className="space-y-10">
+      {/* ── Section 01: Telemetry & Summary Counters ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 01 · Telemetry
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Live audit
+          </span>
+        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="pb-3">
-            <CardDescription>Coverage</CardDescription>
-            <CardTitle className="text-3xl text-slate-950">{constituencies.length}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="pb-3">
-            <CardDescription>Claims mapped</CardDescription>
-            <CardTitle className="text-3xl text-slate-950">{stats.promiseCount}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="pb-3">
-            <CardDescription>Average delivery rate</CardDescription>
-            <CardTitle className="text-3xl text-slate-950">{stats.avgExecution}%</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="pb-3">
-            <CardDescription>Funds under review</CardDescription>
-            <CardTitle className="text-3xl text-slate-950">₹{stats.auditedFunds} Cr</CardTitle>
-          </CardHeader>
-        </Card>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="border border-border p-4 rounded-md bg-card/60">
+            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Coverage</div>
+            <div className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-foreground">{constituencies.length}</div>
+            <div className="mt-1 text-xs text-muted-foreground">Constituencies tracked</div>
+          </div>
+          <div className="border border-border p-4 rounded-md bg-card/60">
+            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Claims mapped</div>
+            <div className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-foreground">{stats.promiseCount}</div>
+            <div className="mt-1 text-xs text-muted-foreground">Source-backed promises</div>
+          </div>
+          <div className="border border-border p-4 rounded-md bg-card/60">
+            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Avg delivery</div>
+            <div className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-foreground">{stats.avgExecution}%</div>
+            <div className="mt-1 text-xs text-muted-foreground">Execution score</div>
+          </div>
+          <div className="border border-border p-4 rounded-md bg-card/60">
+            <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Funds audited</div>
+            <div className="mt-2 text-2xl sm:text-3xl font-mono font-semibold text-foreground">₹{stats.auditedFunds} Cr</div>
+            <div className="mt-1 text-xs text-muted-foreground">MPLAD allocation</div>
+          </div>
         </div>
       </section>
 
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-              Search and filter
-            </Badge>
-            <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-              Search panel
-            </Badge>
-          </div>
-          <CardTitle className="text-xl text-slate-950">Find a constituency</CardTitle>
-          <CardDescription>Use search, state, and status filters before opening the source-linked register.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3 lg:grid-cols-[1.4fr_0.8fr_0.8fr_auto]">
+      {/* ── Section 02: Filters & Search ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 02 · Search & Filter
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            {filteredData.length} of {constituencies.length} matching
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-[1.5fr_1fr_1fr_auto]">
           <Input
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder={translate('search.placeholder', language)}
+            className="font-sans"
           />
 
           <Select value={stateFilter} onValueChange={setStateFilter}>
@@ -316,152 +283,185 @@ export default function ConstituencyDashboard({ initialData }: ConstituencyDashb
             </SelectContent>
           </Select>
 
-          <Button variant="outline" onClick={resetFilters}>
-            Reset filters
+          <Button variant="outline" onClick={resetFilters} className="font-mono text-xs">
+            Reset
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* ── Section 03: Editorial Data Charts (Side by Side) ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 03 · Analytics
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Charts 03
+          </span>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Bar: Category delivery rates */}
+          <div className="border border-border p-5 rounded-md bg-card/40 space-y-3">
+            <div className="flex items-baseline justify-between border-b border-border pb-2">
               <div>
-                <CardTitle className="text-2xl text-slate-950">Constituency reading room</CardTitle>
-                <CardDescription>Search, filter, and open the source-linked constituency record.</CardDescription>
+                <h3 className="text-base font-serif font-semibold text-foreground">Category delivery rates</h3>
+                <p className="text-xs text-muted-foreground">Share of promises delivered within each category</p>
               </div>
-              <Button asChild variant="outline">
-                <Link href="/methodology">Methodology</Link>
-              </Button>
+              <Badge variant="outline" className="font-mono text-[10px]">Top 8</Badge>
+            </div>
+            <div className="h-64">
+              <Bar data={categoryChart.data as any} options={categoryChart.options as any} />
+            </div>
+          </div>
+
+          {/* Doughnut: Party execution summary + Status Breakdown */}
+          <div className="border border-border p-5 rounded-md bg-card/40 space-y-4">
+            <div className="flex items-baseline justify-between border-b border-border pb-2">
+              <div>
+                <h3 className="text-base font-serif font-semibold text-foreground">Party execution & status mix</h3>
+                <p className="text-xs text-muted-foreground">Delivery rates across parties and progress mix</p>
+              </div>
             </div>
 
-            <Tabs value={statusFilter} onValueChange={(value) => setStatusFilter(value as any)}>
-              <TabsList className="h-auto flex-wrap justify-start bg-slate-100 p-1">
-                <TabsTrigger value="all">All</TabsTrigger>
-                {statusOrder.map((status) => (
-                  <TabsTrigger key={status} value={status}>
-                    {statusLabel(status, language)}
-                  </TabsTrigger>
+            <div className="grid sm:grid-cols-2 gap-4 items-center">
+              <div className="h-56">
+                <Doughnut data={partyChart.data as any} options={partyChart.options as any} />
+              </div>
+              <div className="space-y-2.5">
+                {promiseStatusTotals.map((item) => (
+                  <div key={item.status} className="text-xs">
+                    <div className="flex justify-between items-center text-muted-foreground mb-1 font-mono text-[11px]">
+                      <span>{item.label}</span>
+                      <span className="font-semibold text-foreground">{item.value}</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-muted rounded-none overflow-hidden">
+                      <div
+                        className="h-full bg-accent"
+                        style={{
+                          width: `${constituencies.length ? Math.min(100, Math.round((item.value / stats.promiseCount) * 100)) : 0}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
                 ))}
-              </TabsList>
-              <TabsContent value={statusFilter} className="mt-4" />
-            </Tabs>
-          </CardHeader>
-
-          <CardContent className="space-y-4">
-            <div className="rounded-lg border border-slate-200 p-4">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-950">Category delivery rates</h3>
-                  <p className="text-xs text-slate-500">Share of promises delivered within each category.</p>
-                </div>
-                <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                  Top 8 categories
-                </Badge>
-              </div>
-              <div className="h-72">
-                <Bar data={categoryChart.data as any} options={categoryChart.options as any} />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 p-4">
-                <h3 className="mb-2 text-sm font-semibold text-slate-950">Party execution summary</h3>
-                <div className="h-72">
-                  <Doughnut data={partyChart.data as any} options={partyChart.options as any} />
-                </div>
-              </div>
-              <div className="rounded-lg border border-slate-200 p-4">
-                <h3 className="mb-3 text-sm font-semibold text-slate-950">Overall promise status</h3>
-                <div className="space-y-3">
-                  {promiseStatusTotals.map((item) => (
-                    <div key={item.status}>
-                      <div className="mb-1 flex items-center justify-between text-xs text-slate-600">
-                        <span>{item.label}</span>
-                        <span className="font-medium text-slate-950">{item.value}</span>
+      {/* ── Section 04: Numbered Index Rows (The Main Reading Room) ── */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-3">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground block">
+              Index 04 · Register
+            </span>
+            <h2 className="text-2xl font-serif font-semibold text-foreground tracking-tight flex items-center gap-3 mt-0.5">
+              Constituency reading room
+              <span className="font-mono text-xs font-normal text-muted-foreground px-2 py-0.5 border border-border rounded">
+                {tableRows.length}
+              </span>
+            </h2>
+          </div>
+          <p className="text-xs text-muted-foreground font-mono">
+            Source-linked evidence records · Hairline index view
+          </p>
+        </div>
+
+        {/* Filter status tabs */}
+        <Tabs value={statusFilter} onValueChange={(value) => setStatusFilter(value as any)}>
+          <TabsList className="font-mono text-xs">
+            <TabsTrigger value="all">All statuses</TabsTrigger>
+            {statusOrder.map((status) => (
+              <TabsTrigger key={status} value={status}>
+                {statusLabel(status, language)}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+
+        {/* The Clean Numbered Index Rows */}
+        <div className="divide-y divide-border border-y border-border">
+          {tableRows.map((item, index) => {
+            const rowNum = String(index + 1).padStart(2, '0');
+            return (
+              <Link
+                key={item.id}
+                href={`/constituency/${item.id}`}
+                className="group block py-4 px-2 hover:bg-muted/40 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  {/* Left: Index number + title + metadata */}
+                  <div className="flex items-start gap-4 flex-1 min-w-0">
+                    <span className="font-mono text-xs text-muted-foreground tracking-wider pt-1 select-none min-w-[2rem]">
+                      {rowNum}
+                    </span>
+                    <div className="space-y-1.5 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-2.5">
+                        <h3 className="text-lg font-serif font-semibold text-foreground group-hover:text-accent transition-colors">
+                          {item.name}
+                        </h3>
+                        <span className="text-xs text-muted-foreground">
+                          {item.representative}
+                        </span>
+                        <Badge variant="outline" className="font-mono text-[10px] px-1.5 py-0">
+                          {formatParty(item.party)}
+                        </Badge>
+                        <span className="text-xs text-muted-foreground font-mono">
+                          {item.state}
+                        </span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                        <div
-                          className="h-full bg-slate-900"
-                          style={{ width: `${constituencies.length ? Math.min(100, Math.round((item.value / stats.promiseCount) * 100)) : 0}%` }}
-                        />
+
+                      {/* Subtitle / Metadata row */}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        <span className="font-mono text-[11px]">Updated 15 Jul 2026</span>
+                        <span>·</span>
+                        <span className="font-mono text-[11px]">Type: Record</span>
+                        <span>·</span>
+                        <span className="font-mono text-[11px]">
+                          Delivery: <strong className="font-semibold text-foreground">{deriveExecution(item)}%</strong>
+                        </span>
+                        <span>·</span>
+                        <span className="font-mono text-[11px]">
+                          Impact: <strong className="font-semibold text-foreground">{deriveImpact(item)}%</strong>
+                        </span>
+                        <span>·</span>
+                        <span className="font-mono text-[11px]">
+                          Claims: {item.promiseCount}
+                        </span>
                       </div>
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Right: Status badge counts + subtle "Open ↗" arrow */}
+                  <div className="flex items-center gap-4 self-end md:self-center pl-10 md:pl-0">
+                    <div className="hidden sm:flex items-center gap-1.5">
+                      {statusOrder.map((status) => (
+                        <span
+                          key={status}
+                          className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-border text-muted-foreground bg-background/50"
+                        >
+                          {statusLabel(status, language).slice(0, 3)}: {item.counts[status] ?? 0}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-foreground group-hover:text-accent transition-all min-h-[44px] items-center">
+                      Open <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+              </Link>
+            );
+          })}
+        </div>
 
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Source-linked register</CardTitle>
-            <CardDescription>Quick view of the filtered constituencies.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Constituency</TableHead>
-                  <TableHead>Execution</TableHead>
-                  <TableHead>Status mix</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {tableRows.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell>
-                      <div className="space-y-1">
-                        <div className="font-medium text-slate-950">{item.name}</div>
-                        <div className="text-xs text-slate-500">{item.representative}</div>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          <Badge variant="outline" className={partyBadgeClass(item.party)}>
-                            {formatParty(item.party)}
-                          </Badge>
-                          <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-                            {item.state}
-                          </Badge>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="space-y-2 text-xs text-slate-600">
-                        <div>
-                          <span className="font-medium text-slate-950">Promise vs Execution:</span> {deriveExecution(item)}%
-                        </div>
-                        <div>
-                          <span className="font-medium text-slate-950">Work vs Impact:</span> {deriveImpact(item)}%
-                        </div>
-                        <div className="text-slate-500">Last verified: {item.latestVerified}</div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap gap-1.5">
-                        {statusOrder.map((status) => (
-                          <Badge key={status} variant="outline" className={statusBadgeClass(status)}>
-                            {statusLabel(status, language)}: {item.counts[status] ?? 0}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="mt-3">
-                        <Button asChild size="sm" variant="outline">
-                          <Link href={`/constituency/${item.id}`}>Open record</Link>
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-
-            {tableRows.length === 0 ? (
-              <div className="border-t border-slate-200 pt-6 text-sm text-slate-500">
-                No rows match the current search and filter combination.
-              </div>
-            ) : null}
-          </CardContent>
-        </Card>
+        {tableRows.length === 0 && (
+          <div className="py-12 text-center text-sm text-muted-foreground border-y border-border">
+            No records match the current search and filter combination.
+          </div>
+        )}
       </section>
     </div>
   );

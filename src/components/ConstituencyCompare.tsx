@@ -8,7 +8,6 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { translate } from '@/lib/i18n';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   Table,
@@ -44,15 +43,6 @@ const deriveBudget = (execScore: number) => {
   const total = 25;
   const spent = Math.round(Math.min(0.95, (execScore / 100) * 1.15) * total * 10) / 10;
   return { total, spent, remaining: Math.round((total - spent) * 10) / 10, pct: Math.round((spent / total) * 100) };
-};
-
-const partyTone = (party: string) => {
-  const key = party?.toUpperCase();
-  if (key.includes('BJP')) return 'border-orange-200 bg-orange-50 text-orange-700';
-  if (key.includes('INC')) return 'border-blue-200 bg-blue-50 text-blue-700';
-  if (key.includes('TMC') || key.includes('AITC')) return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-  if (key.includes('DMK')) return 'border-red-200 bg-red-50 text-red-700';
-  return 'border-slate-200 bg-slate-50 text-slate-700';
 };
 
 export default function ConstituencyCompare({ constituencies }: ConstituencyCompareProps) {
@@ -107,7 +97,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'Promise vs Execution',
           data: comparisonRows.map((item) => item.metrics.promise_vs_execution.score_pct),
-          backgroundColor: '#0f172a',
+          backgroundColor: '#7c5c2e',
+          borderRadius: 2,
         },
       ],
     },
@@ -116,8 +107,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#475569' }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#475569' } },
+        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
       },
     },
   };
@@ -129,7 +120,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'Work vs Impact',
           data: comparisonRows.map((item) => item.metrics.work_vs_impact.score_pct),
-          backgroundColor: '#475569',
+          backgroundColor: '#9b7440',
+          borderRadius: 2,
         },
       ],
     },
@@ -138,8 +130,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#475569' }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#475569' } },
+        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
       },
     },
   };
@@ -151,7 +143,8 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
         {
           label: 'MPLAD utilization %',
           data: comparisonRows.map((item) => item.budget.pct),
-          backgroundColor: '#94a3b8',
+          backgroundColor: '#5c5d4d',
+          borderRadius: 2,
         },
       ],
     },
@@ -160,187 +153,202 @@ export default function ConstituencyCompare({ constituencies }: ConstituencyComp
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#475569' }, grid: { display: false } },
-        y: { beginAtZero: true, max: 100, ticks: { color: '#475569' } },
+        x: { ticks: { color: '#8a856d', font: { size: 11 } }, grid: { display: false } },
+        y: { beginAtZero: true, max: 100, ticks: { color: '#8a856d', font: { family: 'monospace', size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
       },
     },
   };
 
   return (
-    <div className="space-y-8 py-6">
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-              Comparison room
-            </Badge>
-            <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-              Last updated: 15 Jul 2026
-            </Badge>
+    <div className="space-y-10 py-6">
+      {/* ── Editorial Header ── */}
+      <section className="border-b border-border pb-8">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <Badge variant="outline" className="font-mono text-xs uppercase tracking-wider">
+            Comparison Room
+          </Badge>
+          <span className="font-mono text-xs text-muted-foreground ml-auto">
+            Updated: 15 Jul 2026
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Index · Side-by-side
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-foreground tracking-tight">
+              Representative comparison sheet
+            </h1>
+            <p className="max-w-2xl text-sm text-muted-foreground leading-relaxed">
+              Compare promise execution, impact, and MPLAD utilization side by side using the same audit frame.
+            </p>
           </div>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <CardTitle className="text-3xl text-slate-950">Representative comparison sheet</CardTitle>
-              <CardDescription className="mt-2 max-w-3xl text-base text-slate-600">
-                Compare promise execution, impact, and MPLAD utilization side by side using the same audit frame.
-              </CardDescription>
-            </div>
-            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <Select value="" onValueChange={addConstituency}>
-                <SelectTrigger className="min-w-72">
-                  <SelectValue placeholder="Add a constituency" />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableItems.map((item) => (
-                    <SelectItem key={item.id} value={item.id}>
-                      {item.name} ({item.representative})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Button asChild variant="outline">
-                <Link href="/methodology">Methodology</Link>
-              </Button>
-            </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Select value="" onValueChange={addConstituency}>
+              <SelectTrigger className="w-64 font-sans text-xs">
+                <SelectValue placeholder="Add constituency to compare" />
+              </SelectTrigger>
+              <SelectContent>
+                {availableItems.map((item) => (
+                  <SelectItem key={item.id} value={item.id}>
+                    {item.name} ({item.representative})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <Button asChild variant="outline" size="sm" className="font-mono text-xs">
+              <Link href="/methodology">Methodology</Link>
+            </Button>
           </div>
-        </CardHeader>
-      </Card>
+        </div>
+      </section>
 
       {selectedItems.length === 0 ? (
-        <Card className="border-slate-200 shadow-sm">
-          <CardContent className="p-8 text-sm text-slate-500">
-            No constituencies selected. Use the dropdown to add one or more seats for comparison.
-          </CardContent>
-        </Card>
+        <div className="py-12 text-center text-sm text-muted-foreground border-y border-border">
+          No constituencies selected. Use the selector above to compare records.
+        </div>
       ) : (
         <>
-          <section className={`grid gap-4 ${selectedItems.length === 1 ? 'grid-cols-1 max-w-3xl' : selectedItems.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
-            {comparisonRows.map((item) => (
-              <Card key={item.id} className="border-slate-200 shadow-sm relative">
-                {selectedItems.length > 1 ? (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="absolute right-3 top-3 h-8 w-8"
-                    onClick={() => removeConstituency(item.id)}
-                  >
-                    ×
-                  </Button>
-                ) : null}
-                <CardHeader>
-                  <div className="space-y-2">
-                    <div className="text-lg font-semibold text-slate-950">{item.name}</div>
-                    <div className="text-sm text-slate-500">{item.representative}</div>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="outline" className={partyTone(item.party)}>
-                        {item.party}
-                      </Badge>
-                      <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-                        {item.state}
-                      </Badge>
+          {/* ── Side by Side Cards ── */}
+          <section className="space-y-4">
+            <div className="flex items-baseline justify-between border-b border-border pb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Index 01 · Selected Profiles
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">
+                {selectedItems.length} selected
+              </span>
+            </div>
+
+            <div className={`grid gap-4 ${selectedItems.length === 1 ? 'grid-cols-1 max-w-3xl' : selectedItems.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
+              {comparisonRows.map((item) => (
+                <div key={item.id} className="border border-border p-5 rounded bg-card/40 relative space-y-4">
+                  {selectedItems.length > 1 && (
+                    <button
+                      onClick={() => removeConstituency(item.id)}
+                      className="absolute right-4 top-4 text-xs font-mono text-muted-foreground hover:text-foreground p-1"
+                      aria-label="Remove seat"
+                    >
+                      × Remove
+                    </button>
+                  )}
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{item.state}</span>
+                    <h3 className="text-xl font-serif font-semibold text-foreground mt-0.5">{item.name}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">{item.representative} · {item.party}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="border border-border p-2.5 rounded bg-background/50">
+                      <div className="font-mono text-[10px] uppercase text-muted-foreground">Execution</div>
+                      <div className="font-mono text-lg font-semibold text-foreground mt-0.5">{item.metrics.promise_vs_execution.score_pct}%</div>
+                    </div>
+                    <div className="border border-border p-2.5 rounded bg-background/50">
+                      <div className="font-mono text-[10px] uppercase text-muted-foreground">Impact</div>
+                      <div className="font-mono text-lg font-semibold text-foreground mt-0.5">{item.metrics.work_vs_impact.score_pct}%</div>
                     </div>
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-3 text-sm text-slate-600">
-                  <div className="flex items-center justify-between">
-                    <span>Execution</span>
-                    <span className="font-semibold text-slate-950">{item.metrics.promise_vs_execution.score_pct}%</span>
+
+                  <div className="text-xs space-y-1 font-mono text-muted-foreground border-t border-border pt-3">
+                    <div>MPLAD spent: ₹{item.budget.spent} / ₹{item.budget.total} Cr ({item.budget.pct}%)</div>
+                    <div>Mapped claims: {item.promiseCount} (Done: {item.counts.done}, Active: {item.counts.in_progress})</div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span>Impact</span>
-                    <span className="font-semibold text-slate-950">{item.metrics.work_vs_impact.score_pct}%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>Promises</span>
-                    <span className="font-semibold text-slate-950">{item.promiseCount}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>MPLAD utilization</span>
-                    <span className="font-semibold text-slate-950">₹{item.budget.spent} / ₹{item.budget.total} Cr</span>
-                  </div>
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href={`/constituency/${item.id}`}>{translate('constituency.viewEvidence', language)}</Link>
+
+                  <Button asChild variant="outline" size="sm" className="w-full font-mono text-xs">
+                    <Link href={`/constituency/${item.id}`}>Open full record ↗</Link>
                   </Button>
-                </CardContent>
-              </Card>
-            ))}
+                </div>
+              ))}
+            </div>
           </section>
 
-          <section className="grid gap-6 xl:grid-cols-3">
-            <Card className="border-slate-200 shadow-sm">
-              <CardHeader>
-                <CardTitle className="text-xl text-slate-950">Execution score</CardTitle>
-                <CardDescription>Promise delivery percentages by constituency.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-72">
-                  <Bar data={executionChart.data as any} options={executionChart.options as any} />
+          {/* ── Comparative Visuals ── */}
+          <section className="space-y-4">
+            <div className="flex items-baseline justify-between border-b border-border pb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Index 02 · Comparative Visuals
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">
+                Charts 03
+              </span>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="border border-border p-4 rounded bg-card/40 space-y-2">
+                <h4 className="text-sm font-serif font-semibold text-foreground">Delivery score %</h4>
+                <div className="h-56">
+                  <Bar data={executionChart.data} options={executionChart.options} />
                 </div>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200 shadow-sm">
-              <CardHeader>
-                <CardTitle className="text-xl text-slate-950">Work vs impact</CardTitle>
-                <CardDescription>Comparative impact signal across selected seats.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-72">
-                  <Bar data={impactChart.data as any} options={impactChart.options as any} />
+              </div>
+              <div className="border border-border p-4 rounded bg-card/40 space-y-2">
+                <h4 className="text-sm font-serif font-semibold text-foreground">Impact index %</h4>
+                <div className="h-56">
+                  <Bar data={impactChart.data} options={impactChart.options} />
                 </div>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200 shadow-sm">
-              <CardHeader>
-                <CardTitle className="text-xl text-slate-950">MPLAD budget utilization</CardTitle>
-                <CardDescription>Derived spend level on the audited ₹25 crore per seat frame.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-72">
-                  <Bar data={budgetChart.data as any} options={budgetChart.options as any} />
+              </div>
+              <div className="border border-border p-4 rounded bg-card/40 space-y-2">
+                <h4 className="text-sm font-serif font-semibold text-foreground">MPLAD utilization %</h4>
+                <div className="h-56">
+                  <Bar data={budgetChart.data} options={budgetChart.options} />
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </section>
 
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-slate-950">Comparison table</CardTitle>
-              <CardDescription>Structured metric view for the selected constituencies.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Constituency</TableHead>
-                    <TableHead>Representative</TableHead>
-                    <TableHead>Execution</TableHead>
-                    <TableHead>Impact</TableHead>
-                    <TableHead>Budget</TableHead>
-                    <TableHead>Promised / delivered mix</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
+          {/* ── Structured Comparison Table ── */}
+          <section className="space-y-4">
+            <div className="flex items-baseline justify-between border-b border-border pb-2">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Index 03 · Metric Comparison Ledger
+              </span>
+            </div>
+
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-mono text-xs">Metric</TableHead>
                   {comparisonRows.map((item) => (
-                    <TableRow key={item.id}>
-                      <TableCell className="font-medium text-slate-950">{item.name}</TableCell>
-                      <TableCell>{item.representative}</TableCell>
-                      <TableCell>{item.metrics.promise_vs_execution.score_pct}%</TableCell>
-                      <TableCell>{item.metrics.work_vs_impact.score_pct}%</TableCell>
-                      <TableCell>₹{item.budget.spent} Cr</TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1.5">
-                          <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-700">Done: {item.counts.done}</Badge>
-                          <Badge variant="outline" className="border-amber-200 bg-amber-50 text-amber-700">In progress: {item.counts.in_progress}</Badge>
-                          <Badge variant="outline" className="border-slate-200 bg-slate-50 text-slate-700">Pending: {item.counts.not_started}</Badge>
-                          <Badge variant="outline" className="border-rose-200 bg-rose-50 text-rose-700">Flagged: {item.counts.misleading}</Badge>
-                        </div>
-                      </TableCell>
-                    </TableRow>
+                    <TableHead key={item.id} className="font-mono text-xs">{item.name}</TableHead>
                   ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">Representative</TableCell>
+                  {comparisonRows.map((item) => (
+                    <TableCell key={item.id} className="text-sm text-foreground">{item.representative} ({item.party})</TableCell>
+                  ))}
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">Promise vs Execution</TableCell>
+                  {comparisonRows.map((item) => (
+                    <TableCell key={item.id} className="font-mono text-sm font-semibold">{item.metrics.promise_vs_execution.score_pct}%</TableCell>
+                  ))}
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">Work vs Impact</TableCell>
+                  {comparisonRows.map((item) => (
+                    <TableCell key={item.id} className="font-mono text-sm font-semibold">{item.metrics.work_vs_impact.score_pct}%</TableCell>
+                  ))}
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">MPLAD fund spent</TableCell>
+                  {comparisonRows.map((item) => (
+                    <TableCell key={item.id} className="font-mono text-sm">₹{item.budget.spent} Cr ({item.budget.pct}%)</TableCell>
+                  ))}
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">Total claims tracked</TableCell>
+                  {comparisonRows.map((item) => (
+                    <TableCell key={item.id} className="font-mono text-sm">{item.promiseCount}</TableCell>
+                  ))}
+                </TableRow>
+              </TableBody>
+            </Table>
+          </section>
         </>
       )}
     </div>

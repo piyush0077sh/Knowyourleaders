@@ -2,7 +2,6 @@ import { getConstituencies } from '@/lib/db';
 import ConstituencyDashboard from '@/components/ConstituencyDashboard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 
 export const revalidate = 300; // Cache for 5 minutes
@@ -14,71 +13,78 @@ export default async function Home() {
   const plainConstituencies = JSON.parse(JSON.stringify(constituencies));
 
   return (
-    <div className="container mx-auto space-y-6 py-6">
-      <Card className="overflow-hidden border-slate-200 shadow-sm">
-        <CardContent className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+    <div className="container mx-auto space-y-10 py-8">
+      {/* Editorial Header Section */}
+      <section className="border-b border-border pb-8">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <Badge variant="outline" className="text-xs uppercase tracking-wider font-mono">
+            Smart India Movement
+          </Badge>
+          <Badge variant="secondary" className="text-xs uppercase tracking-wider font-mono">
+            Parent initiative
+          </Badge>
+          <span className="text-xs text-muted-foreground font-mono ml-auto">
+            Updated: 15 Jul 2026
+          </span>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                Smart India Movement
-              </Badge>
-              <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-                Parent initiative
-              </Badge>
-            </div>
-            <div className="space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Editorial evidence desk</p>
-              <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                Public records, source by source, without the dashboard clutter.
-              </h1>
-              <p className="max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
-                Know Your Leaders is a civic transparency product under Smart India Movement for source-linked constituency records, evidence, and public accountability.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="secondary">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground font-mono">
+              Editorial evidence desk · Index
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold tracking-tight text-foreground leading-[1.15]">
+              Public records, source by source, without the dashboard clutter.
+            </h1>
+            <p className="max-w-2xl text-base text-muted-foreground leading-relaxed">
+              Know Your Leaders is a civic transparency product under Smart India Movement for source-linked constituency records, evidence, and public accountability.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild variant="outline" size="sm">
                 <Link href="/methodology">Read methodology</Link>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
                 <a href="https://smart-india-movement.vercel.app/" target="_blank" rel="noreferrer">
-                  Visit Smart India Movement
+                  Visit Smart India Movement ↗
                 </a>
               </Button>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5">
-            <div className="flex items-center justify-between gap-3">
+          {/* Quick Scope Overview */}
+          <div className="border border-border p-5 rounded-md bg-card/50 space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">What you can audit</p>
-                <h2 className="mt-1 text-lg font-semibold text-slate-950">Evidence-first views</h2>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground font-mono">Scope of audit</p>
+                <h2 className="text-sm font-semibold text-foreground mt-0.5">Evidence-first views</h2>
               </div>
-              <Badge variant="outline" className="border-slate-300 bg-white text-slate-700">
-                Live
+              <Badge variant="outline" className="font-mono text-[11px]">
+                Live 12 seats
               </Badge>
             </div>
-            <div className="mt-4 grid gap-3 text-sm text-slate-600 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-500">Search</div>
-                <div className="mt-1 font-medium text-slate-950">Find a constituency fast</div>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="p-2.5 border border-border/70 rounded bg-background/50">
+                <div className="text-muted-foreground font-mono uppercase text-[10px]">01 Search</div>
+                <div className="mt-0.5 font-medium text-foreground">Find a constituency fast</div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-500">Evidence</div>
-                <div className="mt-1 font-medium text-slate-950">Open source-backed records</div>
+              <div className="p-2.5 border border-border/70 rounded bg-background/50">
+                <div className="text-muted-foreground font-mono uppercase text-[10px]">02 Evidence</div>
+                <div className="mt-0.5 font-medium text-foreground">Open source-backed records</div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-500">Compare</div>
-                <div className="mt-1 font-medium text-slate-950">Track delivery side by side</div>
+              <div className="p-2.5 border border-border/70 rounded bg-background/50">
+                <div className="text-muted-foreground font-mono uppercase text-[10px]">03 Compare</div>
+                <div className="mt-0.5 font-medium text-foreground">Track delivery side by side</div>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <div className="text-xs uppercase tracking-[0.16em] text-slate-500">Method</div>
-                <div className="mt-1 font-medium text-slate-950">See how claims are verified</div>
+              <div className="p-2.5 border border-border/70 rounded bg-background/50">
+                <div className="text-muted-foreground font-mono uppercase text-[10px]">04 Method</div>
+                <div className="mt-0.5 font-medium text-foreground">See how claims are verified</div>
               </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
+      {/* Main Dashboard & Reading Room */}
       <ConstituencyDashboard initialData={plainConstituencies} />
     </div>
   );

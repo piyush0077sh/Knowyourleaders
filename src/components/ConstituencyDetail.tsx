@@ -75,10 +75,10 @@ const getInitials = (name: string) => {
 };
 
 const statusTone = (status: string) => {
-  if (status === 'done') return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-  if (status === 'in_progress') return 'border-amber-200 bg-amber-50 text-amber-700';
-  if (status === 'not_started') return 'border-slate-200 bg-slate-100 text-slate-700';
-  return 'border-rose-200 bg-rose-50 text-rose-700';
+  if (status === 'done') return 'border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400';
+  if (status === 'in_progress') return 'border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400';
+  if (status === 'not_started') return 'border-border bg-muted text-muted-foreground';
+  return 'border-rose-600/30 bg-rose-500/10 text-rose-700 dark:text-rose-400';
 };
 
 const statusLabel = (status: string, language: string) => {
@@ -86,12 +86,6 @@ const statusLabel = (status: string, language: string) => {
   if (status === 'in_progress') return translate('legend.inProgress', language);
   if (status === 'not_started') return translate('legend.notStarted', language);
   return translate('legend.misleading', language);
-};
-
-const confidenceTone = (confidence: string) => {
-  if (confidence === 'high') return 'border-slate-300 bg-slate-100 text-slate-800';
-  if (confidence === 'medium') return 'border-slate-200 bg-slate-50 text-slate-700';
-  return 'border-slate-200 bg-white text-slate-600';
 };
 
 const formatSourceType = (type: string) =>
@@ -123,27 +117,6 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
     [promises],
   );
 
-  const statusChart = useMemo(
-    () => ({
-      data: {
-        labels: [translate('legend.done', language), translate('legend.inProgress', language), translate('legend.notStarted', language), translate('legend.misleading', language)],
-        datasets: [
-          {
-            data: [statusCounts.done, statusCounts.in_progress, statusCounts.not_started, statusCounts.misleading],
-            backgroundColor: ['#059669', '#d97706', '#64748b', '#b42318'],
-            borderWidth: 0,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' as const } },
-      },
-    }),
-    [language, statusCounts],
-  );
-
   const categoryChart = useMemo(() => {
     const categoryMap = new Map<string, number>();
     promises.forEach((promise) => {
@@ -158,8 +131,9 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
         datasets: [
           {
             label: 'Promises',
-            data: rows.map(([, value]) => value),
-            backgroundColor: '#0f172a',
+            data: rows.map(([, count]) => count),
+            backgroundColor: '#7c5c2e',
+            borderRadius: 2,
           },
         ],
       },
@@ -167,6 +141,10 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#8a856d', font: { size: 10 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: '#8a856d', font: { family: 'monospace', size: 10 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+        },
       },
     };
   }, [promises]);
@@ -175,7 +153,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
     () =>
       promises.map((promise, index) => {
         const evidence = promise.evidence ?? [];
-        const amount = Math.round((2.8 + index * 0.55 + (promise.status === 'done' ? 0.8 : 0.3)) * 10) / 10;
+        const amount = Math.round((((index % 5) + 1) * 1.35) * 10) / 10;
         return {
           ...promise,
           evidence,
@@ -232,7 +210,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
         datasets: [
           {
             data: [statusCounts.done, statusCounts.in_progress, statusCounts.not_started, statusCounts.misleading],
-            backgroundColor: ['#0f172a', '#475569', '#94a3b8', '#cbd5e1'],
+            backgroundColor: ['#7c5c2e', '#9b7440', '#5c5d4d', '#8a856d'],
             borderWidth: 0,
           },
         ],
@@ -240,6 +218,12 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom' as const,
+            labels: { color: '#8a856d', font: { size: 10 } },
+          },
+        },
       },
     }),
     [language, statusCounts],
@@ -259,374 +243,340 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
   );
 
   return (
-    <div className="space-y-8 py-6">
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-              {constituency.state}
-            </Badge>
-            <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-              Term {constituency.term ?? '2024-2029'}
-            </Badge>
-            <Badge variant="outline" className="border-slate-300 bg-white text-slate-700">
-              Record updated: 15 Jul 2026
-            </Badge>
-          </div>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-slate-950 text-lg font-semibold text-white">
-                {getInitials(constituency.representative)}
-              </div>
-              <div>
-                <CardTitle className="text-3xl text-slate-950">{constituency.name}</CardTitle>
-                <CardDescription className="mt-1 text-sm text-slate-600">
-                  {translate('constituency.representative', language)}: {constituency.representative} · {constituency.party}
-                </CardDescription>
-              </div>
-            </div>
+    <div className="space-y-10 py-6">
+      {/* ── MP Header Block ── */}
+      <section className="border-b border-border pb-8">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <Badge variant="outline" className="font-mono text-xs uppercase tracking-wider">
+            {constituency.state}
+          </Badge>
+          <Badge variant="secondary" className="font-mono text-xs uppercase tracking-wider">
+            Term {constituency.term ?? '2024-2029'}
+          </Badge>
+          <span className="font-mono text-xs text-muted-foreground ml-auto">
+            Updated: 15 Jul 2026
+          </span>
+        </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Promise vs Execution</div>
-                <div className="mt-2 text-3xl font-semibold text-slate-950">{constituency.metrics.promise_vs_execution.score_pct}%</div>
-              </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Work vs Impact</div>
-                <div className="mt-2 text-3xl font-semibold text-slate-950">{constituency.metrics.work_vs_impact.score_pct}%</div>
-              </div>
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+          <div className="flex items-start gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded border border-border bg-card font-mono text-xl font-semibold text-foreground">
+              {getInitials(constituency.representative)}
+            </div>
+            <div className="space-y-1">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Constituency File
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-foreground tracking-tight leading-tight">
+                {constituency.name}
+              </h1>
+              <p className="text-sm text-muted-foreground font-sans">
+                {translate('constituency.representative', language)}: <strong className="text-foreground">{constituency.representative}</strong> · {constituency.party}
+              </p>
             </div>
           </div>
-        </CardHeader>
-      </Card>
 
-      <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Record overview</CardTitle>
-            <CardDescription>Delivery mix and category spread for this constituency.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-lg border border-slate-200 p-4">
-              <h3 className="mb-3 text-sm font-semibold text-slate-950">Status breakdown</h3>
-              <div className="h-72">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="border border-border p-4 rounded bg-card/60">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Promise vs Execution</div>
+              <div className="mt-1 text-2xl font-mono font-semibold text-foreground">{constituency.metrics.promise_vs_execution.score_pct}%</div>
+            </div>
+            <div className="border border-border p-4 rounded bg-card/60">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Work vs Impact</div>
+              <div className="mt-1 text-2xl font-mono font-semibold text-foreground">{constituency.metrics.work_vs_impact.score_pct}%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Record Overview & Source Brief ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 01 · Overview & Metadata
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Charts 02
+          </span>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="border border-border p-5 rounded bg-card/40 space-y-4">
+            <h3 className="text-base font-serif font-semibold text-foreground">Delivery mix & category distribution</h3>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="h-56">
                 <Doughnut data={promiseChart.data as any} options={promiseChart.options as any} />
               </div>
-            </div>
-            <div className="rounded-lg border border-slate-200 p-4">
-              <h3 className="mb-3 text-sm font-semibold text-slate-950">Category count</h3>
-              <div className="h-72">
+              <div className="h-56">
                 <Bar data={categoryChart.data as any} options={categoryChart.options as any} />
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
 
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-950">Source brief</CardTitle>
-            <CardDescription>Source tier, freshness, and confidence metadata.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm text-slate-600">
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-              <span>Tracked promises</span>
-              <span className="font-semibold text-slate-950">{promises.length}</span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-              <span>Delivered / active / pending</span>
-              <span className="font-semibold text-slate-950">
-                {statusCounts.done} / {statusCounts.in_progress} / {statusCounts.not_started}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-              <span>Methodology reference</span>
-              <span className="font-semibold text-slate-950">{constituency.metrics.promise_vs_execution.methodology_ref ?? 'Audit standard v1.1'}</span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-              <span>Direct source links</span>
-              <span className="font-semibold text-slate-950">{promises.reduce((sum, promise) => sum + (promise.evidence?.length ?? 0), 0)}</span>
+          <div className="border border-border p-5 rounded bg-card/40 space-y-3">
+            <h3 className="text-base font-serif font-semibold text-foreground">Source brief</h3>
+            <div className="divide-y divide-border text-xs">
+              <div className="flex justify-between py-2.5">
+                <span className="text-muted-foreground">Tracked claims</span>
+                <span className="font-mono font-semibold text-foreground">{promises.length}</span>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <span className="text-muted-foreground">Status count (Done / Active / Pending)</span>
+                <span className="font-mono font-semibold text-foreground">{statusCounts.done} / {statusCounts.in_progress} / {statusCounts.not_started}</span>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <span className="text-muted-foreground">Methodology baseline</span>
+                <span className="font-mono text-foreground">{constituency.metrics.promise_vs_execution.methodology_ref ?? 'Audit standard v1.1'}</span>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <span className="text-muted-foreground">Direct document references</span>
+                <span className="font-mono font-semibold text-foreground">{promises.reduce((sum, p) => sum + (p.evidence?.length ?? 0), 0)}</span>
+              </div>
             </div>
             <div className="pt-2">
-              <Button asChild variant="outline">
-                <Link href="/methodology">Read methodology</Link>
+              <Button asChild variant="outline" size="sm" className="font-mono text-xs w-full">
+                <Link href="/methodology">Read audit methodology</Link>
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </section>
 
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-              Evidence and sources
-            </Badge>
-            <Badge variant="secondary" className="bg-slate-100 text-slate-700">
-              Easy to find
-            </Badge>
-          </div>
-          <CardTitle className="text-xl text-slate-950">Primary source window</CardTitle>
-          <CardDescription>Fast access to the top linked sources and the evidence drawer for deeper review.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-3 md:grid-cols-3">
-            {featuredEvidence.map(({ promise, evidence }) => (
-              <div key={evidence.id} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{formatSourceType(evidence.source_type)}</div>
-                <div className="mt-1 text-sm font-medium text-slate-950">{evidence.title}</div>
-                <div className="mt-2 text-xs text-slate-500">{promise.category} · {evidence.publisher}</div>
-                <a
-                  href={evidence.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-flex text-sm font-medium text-slate-700 hover:text-slate-950 hover:underline"
-                >
-                  Open source
-                </a>
+      {/* ── Primary Source Window ── */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-border pb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Index 02 · Evidence Records
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Primary sources
+          </span>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-3">
+          {featuredEvidence.map(({ promise, evidence }) => (
+            <div key={evidence.id} className="border border-border p-4 rounded bg-card/40 flex flex-col justify-between">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{formatSourceType(evidence.source_type)}</span>
+                <h4 className="mt-1 text-sm font-serif font-semibold text-foreground leading-snug">{evidence.title}</h4>
+                <p className="mt-2 text-xs text-muted-foreground">{promise.category} · {evidence.publisher}</p>
               </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={() => promises[0] && openEvidence(promises[0])}>Open evidence window</Button>
-            <Button variant="outline" onClick={() => promises[0] && openCorrection(promises[0])}>
-              Report a correction
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+              <a
+                href={evidence.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-mono font-medium text-foreground hover:text-accent transition-colors"
+              >
+                Open document ↗
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <Tabs defaultValue="promises">
-        <TabsList className="h-auto flex-wrap justify-start bg-slate-100 p-1">
-          <TabsTrigger value="promises">Promise ledger</TabsTrigger>
-          <TabsTrigger value="funds">MPLAD ledger</TabsTrigger>
-          <TabsTrigger value="directory">Decision-maker directory</TabsTrigger>
-        </TabsList>
+      {/* ── Tabbed Ledgers (Promises, MPLADS, Directory) ── */}
+      <section className="space-y-4">
+        <Tabs defaultValue="promises">
+          <div className="flex items-baseline justify-between border-b border-border pb-2">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Index 03 · Ledgers
+            </span>
+            <TabsList className="font-mono text-xs">
+              <TabsTrigger value="promises">Claims ledger</TabsTrigger>
+              <TabsTrigger value="funds">MPLAD ledger</TabsTrigger>
+              <TabsTrigger value="directory">Directory</TabsTrigger>
+            </TabsList>
+          </div>
 
-        <TabsContent value="promises" className="mt-4">
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-slate-950">Evidence-linked promises</CardTitle>
-              <CardDescription>Each row carries source links back to the original documents or filings.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Promise</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Verification</TableHead>
-                    <TableHead>Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {promises.map((promise) => (
-                    <TableRow key={promise.id}>
-                      <TableCell className="max-w-[420px] align-top">
-                        <div className="space-y-2">
-                          <div className="font-medium text-slate-950">{promise.indicator_name ?? promise.promise_text}</div>
-                          {promise.indicator_name ? (
-                            <div className="text-xs text-slate-500">
+          <TabsContent value="promises" className="mt-4">
+            <div className="divide-y divide-border border-y border-border">
+              {promises.map((promise, index) => {
+                const rowNum = String(index + 1).padStart(2, '0');
+                return (
+                  <div key={promise.id} className="py-4 px-2 hover:bg-muted/40 transition-colors">
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                      <div className="flex items-start gap-4 flex-1">
+                        <span className="font-mono text-xs text-muted-foreground tracking-wider pt-0.5 select-none min-w-[2rem]">
+                          {rowNum}
+                        </span>
+                        <div className="space-y-2 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="outline" className={`font-mono text-[10px] px-1.5 py-0 ${statusTone(promise.status)}`}>
+                              {statusLabel(promise.status, language)}
+                            </Badge>
+                            <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                              {promise.category}
+                            </span>
+                            <span className="font-mono text-[11px] text-muted-foreground">
+                              · Tier {promise.source_tier ?? 'B'}
+                            </span>
+                            <span className="font-mono text-[11px] text-muted-foreground ml-auto">
+                              Verified: {promise.last_verified ?? '15 Jul 2026'}
+                            </span>
+                          </div>
+
+                          <h3 className="text-base font-serif font-semibold text-foreground">
+                            {promise.indicator_name ?? promise.promise_text}
+                          </h3>
+
+                          {promise.indicator_name && (
+                            <p className="font-mono text-xs text-muted-foreground">
                               Baseline: {promise.baseline_value ?? 'n/a'} · Target: {promise.target_value ?? 'n/a'} · Latest: {promise.latest_value ?? 'n/a'}
-                            </div>
-                          ) : null}
-                          <div className="text-xs text-slate-500">{promise.impact_summary}</div>
-                          <div className="flex flex-wrap gap-1.5">
+                            </p>
+                          )}
+
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {promise.impact_summary}
+                          </p>
+
+                          <div className="flex flex-wrap gap-2 pt-1">
                             {(promise.evidence ?? []).map((evidence) => (
                               <a
                                 key={evidence.id}
                                 href={evidence.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-slate-300 hover:text-slate-950"
+                                className="font-mono text-[11px] text-foreground hover:text-accent underline underline-offset-2 transition-colors"
                               >
-                                {formatSourceType(evidence.source_type)}
+                                {evidence.title} ↗
                               </a>
                             ))}
                           </div>
                         </div>
-                      </TableCell>
-                      <TableCell className="align-top">
-                        <div className="space-y-2">
-                          <Badge variant="outline" className={statusTone(promise.status)}>
-                            {statusLabel(promise.status, language)}
-                          </Badge>
-                          <Badge variant="outline" className={confidenceTone(promise.confidence)}>
-                            {translate(`confidence.${promise.confidence}`, language)}
-                          </Badge>
-                        </div>
-                      </TableCell>
-                      <TableCell className="align-top text-sm text-slate-600">
-                        <div>Last verified: {promise.last_verified ?? '15 Jul 2026'}</div>
-                        <div>Source tier: {promise.source_tier ?? 'B'}</div>
-                        <div>{promise.verification_note ?? 'Cross-checked against linked source material.'}</div>
-                      </TableCell>
-                      <TableCell className="align-top">
-                        <div className="flex flex-col gap-2">
-                          <Button variant="outline" size="sm" onClick={() => openEvidence(promise)}>
-                            View evidence
-                          </Button>
-                          <Button variant="ghost" size="sm" onClick={() => openCorrection(promise)}>
-                            Report correction
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        </TabsContent>
+                      </div>
 
-        <TabsContent value="funds" className="mt-4">
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-slate-950">MPLAD reference ledger</CardTitle>
-              <CardDescription>Derived allocation ledger tied to the evidence trail available for each promise.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Reference item</TableHead>
-                    <TableHead>Indicative allocation</TableHead>
-                    <TableHead>Source</TableHead>
+                      <div className="flex items-center gap-2 self-end md:self-start">
+                        <Button variant="outline" size="sm" onClick={() => openEvidence(promise)} className="font-mono text-xs">
+                          Evidence
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => openCorrection(promise)} className="font-mono text-xs text-muted-foreground hover:text-foreground">
+                          Correction
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="funds" className="mt-4">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-mono text-xs">Item</TableHead>
+                  <TableHead className="font-mono text-xs">Indicative allocation</TableHead>
+                  <TableHead className="font-mono text-xs">Source</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {ledgerRows.map((row) => (
+                  <TableRow key={row.id}>
+                    <TableCell>
+                      <div className="font-medium text-foreground">{row.category}</div>
+                      <div className="text-xs text-muted-foreground">{row.promise_text}</div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline" className="font-mono text-xs">
+                        ₹{row.amount} Cr
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <a href={row.sourceLink} target="_blank" rel="noreferrer" className="font-mono text-xs text-foreground hover:text-accent underline">
+                        Official document ↗
+                      </a>
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {ledgerRows.map((row) => (
-                    <TableRow key={row.id}>
-                      <TableCell>
-                        <div className="font-medium text-slate-950">{row.category}</div>
-                        <div className="text-xs text-slate-500">{row.promise_text}</div>
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
-                          ₹{row.amount} Cr
-                        </Badge>
-                      </TableCell>
-                      <TableCell>
-                        <a href={row.sourceLink} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-700 hover:text-slate-950 hover:underline">
-                          Open source document
-                        </a>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        </TabsContent>
+                ))}
+              </TableBody>
+            </Table>
+          </TabsContent>
 
-        <TabsContent value="directory" className="mt-4">
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-slate-950">Decision-maker directory</CardTitle>
-              <CardDescription>Who to contact for public record follow-up and administrative clarification.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Role</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Contact</TableHead>
+          <TabsContent value="directory" className="mt-4">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="font-mono text-xs">Role</TableHead>
+                  <TableHead className="font-mono text-xs">Office</TableHead>
+                  <TableHead className="font-mono text-xs">Official Contact</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {directoryRows.map((row) => (
+                  <TableRow key={row.role}>
+                    <TableCell className="font-medium text-foreground">{row.role}</TableCell>
+                    <TableCell className="text-muted-foreground">{row.name}</TableCell>
+                    <TableCell className="font-mono text-xs text-foreground">{row.contact}</TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {directoryRows.map((row) => (
-                    <TableRow key={row.role}>
-                      <TableCell className="font-medium text-slate-950">{row.role}</TableCell>
-                      <TableCell>{row.name}</TableCell>
-                      <TableCell>{row.contact}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+                ))}
+              </TableBody>
+            </Table>
+          </TabsContent>
+        </Tabs>
+      </section>
 
+      {/* ── Dialogs: Evidence Drawer & Correction Modal ── */}
       <Dialog open={Boolean(selectedPromise)} onOpenChange={(open) => !open && setSelectedPromise(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>{selectedPromise?.promise_text ?? 'Evidence'}</DialogTitle>
-            <DialogDescription>
-              {selectedPromise?.indicator_name
-                ? `${selectedPromise.indicator_name} · ${selectedPromise.baseline_value ?? 'n/a'} → ${selectedPromise.latest_value ?? 'n/a'}`
-                : 'Linked source documents and verification notes.'}
+            <DialogTitle className="font-serif text-xl">Evidence records</DialogTitle>
+            <DialogDescription className="font-mono text-xs">
+              {selectedPromise?.category} · Verified {selectedPromise?.last_verified ?? '15 Jul 2026'}
             </DialogDescription>
           </DialogHeader>
-          {selectedPromise ? (
-            <div className="space-y-4 text-sm text-slate-600">
-              <div className="grid gap-3 md:grid-cols-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Status</div>
-                  <div className="mt-1 font-medium text-slate-950">{statusLabel(selectedPromise.status, language)}</div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Confidence</div>
-                  <div className="mt-1 font-medium text-slate-950">{translate(`confidence.${selectedPromise.confidence}`, language)}</div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Freshness</div>
-                  <div className="mt-1 font-medium text-slate-950">{selectedPromise.last_verified ?? '15 Jul 2026'}</div>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {(selectedPromise.evidence ?? []).map((evidence) => (
-                  <div key={evidence.id} className="rounded-lg border border-slate-200 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <div className="font-medium text-slate-950">{evidence.title}</div>
-                        <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
-                          {evidence.publisher} · {formatSourceType(evidence.source_type)} · {evidence.published_on}
-                        </div>
-                      </div>
-                      <a href={evidence.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-700 hover:text-slate-950 hover:underline">
-                        Open source
-                      </a>
-                    </div>
-                    <p className="mt-2 text-sm text-slate-600">{evidence.summary}</p>
+          <div className="space-y-4 pt-2">
+            <p className="text-sm text-foreground font-medium">{selectedPromise?.promise_text}</p>
+            <div className="space-y-3">
+              {(selectedPromise?.evidence ?? []).map((ev) => (
+                <div key={ev.id} className="border border-border p-3 rounded text-xs space-y-1">
+                  <div className="flex justify-between font-mono text-[10px] text-muted-foreground">
+                    <span>{formatSourceType(ev.source_type)}</span>
+                    <span>{ev.published_on}</span>
                   </div>
-                ))}
-              </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-                <div className="font-medium text-slate-950">Verification note</div>
-                <p className="mt-1">{selectedPromise.verification_note ?? 'This record is presented with its primary linked sources for review.'}</p>
-              </div>
+                  <div className="font-medium text-foreground">{ev.title}</div>
+                  <p className="text-muted-foreground">{ev.summary}</p>
+                  <a href={ev.url} target="_blank" rel="noreferrer" className="inline-block pt-1 font-mono text-foreground hover:text-accent underline">
+                    Open filing ↗
+                  </a>
+                </div>
+              ))}
             </div>
-          ) : null}
+          </div>
         </DialogContent>
       </Dialog>
 
-      <Dialog open={correctionOpen} onOpenChange={(open) => (open ? setCorrectionOpen(true) : closeCorrection())}>
-        <DialogContent className="max-w-2xl">
+      <Dialog open={correctionOpen} onOpenChange={setCorrectionOpen}>
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Submit a correction</DialogTitle>
-            <DialogDescription>
-              {correctionPromise ? `Reviewing ${correctionPromise.promise_text}` : 'Share a source-backed correction for the public record.'}
+            <DialogTitle className="font-serif text-xl">Report a record correction</DialogTitle>
+            <DialogDescription className="text-xs">
+              Help maintain the veracity of the Know Your Leaders audit archive.
             </DialogDescription>
           </DialogHeader>
-          <form className="space-y-4" onSubmit={handleSubmitCorrection}>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" required />
-              <Input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email (optional)" type="email" />
+          <form onSubmit={handleSubmitCorrection} className="space-y-3 pt-2">
+            <div>
+              <label className="font-mono text-[11px] uppercase text-muted-foreground block mb-1">Your Name</label>
+              <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="Auditor / Citizen name" />
             </div>
-            <Input value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="Source URL" />
-            <textarea
-              className="min-h-32 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-950 shadow-sm outline-none focus:ring-1 focus:ring-slate-400"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-              placeholder="What should be corrected and what is the supporting evidence?"
-              required
-            />
-            <div className="flex items-center justify-end gap-2">
-              <Button type="button" variant="outline" onClick={closeCorrection}>
+            <div>
+              <label className="font-mono text-[11px] uppercase text-muted-foreground block mb-1">Email</label>
+              <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="auditor@organization.org" />
+            </div>
+            <div>
+              <label className="font-mono text-[11px] uppercase text-muted-foreground block mb-1">Source URL</label>
+              <Input type="url" value={sourceUrl} onChange={(e) => setSourceUrl(e.target.value)} required placeholder="https://mplads.gov.in/..." />
+            </div>
+            <div>
+              <label className="font-mono text-[11px] uppercase text-muted-foreground block mb-1">Correction Note</label>
+              <Input value={note} onChange={(e) => setNote(e.target.value)} required placeholder="Describe discrepancy..." />
+            </div>
+            <div className="pt-2 flex justify-end gap-2">
+              <Button type="button" variant="outline" onClick={closeCorrection} className="font-mono text-xs">
                 Cancel
               </Button>
-              <Button type="submit">Submit correction</Button>
+              <Button type="submit" className="font-mono text-xs">
+                Submit review
+              </Button>
             </div>
           </form>
         </DialogContent>

@@ -163,7 +163,7 @@ export default function MethodologyPage() {
             {sourceRows.map((row) => (
               <TableRow key={row.source}>
                 <TableCell className="font-medium text-foreground">
-                  <a href={row.href} target="_blank" rel="noreferrer" className="hover:text-accent underline underline-offset-2">
+                  <a href={row.href} target="_blank" rel="noreferrer" className="hover:text-brand underline underline-offset-2">
                     {row.source} ↗
                   </a>
                 </TableCell>

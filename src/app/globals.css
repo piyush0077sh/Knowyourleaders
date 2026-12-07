@@ -20,6 +20,8 @@
   --color-muted-foreground:    var(--muted-foreground);
   --color-accent:              var(--accent);
   --color-accent-foreground:   var(--accent-foreground);
+  --color-brand:               var(--brand);
+  --color-brand-hover:         var(--brand-hover);
   --color-destructive:         var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border:              var(--border);
@@ -37,8 +39,8 @@
   --ink-3:          #64748b;       /* slate-500 refined metadata        */
   --hairline:       #e2e8f0;       /* crisp hairline dividers           */
   --hairline-light: #f1f5f9;       /* subtle dividers                   */
-  --accent:         #1e3a8a;       /* refined editorial navy            */
-  --accent-hover:   #172554;       /* darker navy on hover              */
+  --brand:          #1e3a8a;       /* refined editorial navy            */
+  --brand-hover:    #172554;       /* darker navy on hover              */
 
   /* ── shadcn/ui semantic aliases ────────────────────────────── */
   --background:          var(--paper);
@@ -59,19 +61,17 @@
   --destructive-foreground: #ffffff;
   --border:              var(--hairline);
   --input:               var(--hairline);
-  --ring:                var(--accent);
+  --ring:                var(--brand);
 
   /* ── Legacy aliases ─────────────────────────────────────────── */
   --bg:              var(--paper);
   --text:            var(--ink-2);
   --text-secondary:  var(--ink-3);
   --muted-fg:        var(--ink-3);
-  --brand:           var(--accent);
-  --brand-hover:     var(--accent-hover);
-  --brand-gradient:  var(--accent);
+  --brand-gradient:  var(--brand);
   --brand-glow:      rgba(30, 58, 138, 0.06);
   --brand-navy:      var(--ink);
-  --brand-gold:      var(--accent);
+  --brand-gold:      var(--brand);
   --brand-gold-light:var(--hairline-light);
 
   /* ── Status colours — clean, journalistic ──────────────────── */
@@ -143,7 +143,7 @@
   /* ── Column & layout ────────────────────────────────────────── */
   --col-max:    760px;
   --col-wide:   1040px;
-  --focus-ring: 2px solid var(--accent);
+  --focus-ring: 2px solid var(--brand);
   --focus-offset: 2px;
   --min-touch:  44px;
 }
@@ -158,8 +158,8 @@
     --ink-3:          #94a3b8;       /* slate-400 clear metadata          */
     --hairline:       #1e293b;       /* slate-800 crisp hairline          */
     --hairline-light: #151e2e;       /* subtle dividers                   */
-    --accent:         #38bdf8;       /* clear sky blue accent             */
-    --accent-hover:   #7dd3fc;
+    --brand:          #38bdf8;       /* clear sky blue accent             */
+    --brand-hover:    #7dd3fc;
 
     --background:  var(--paper);
     --foreground:  var(--ink-2);
@@ -173,18 +173,18 @@
     --secondary-foreground: var(--ink);
     --muted:       var(--hairline-light);
     --muted-foreground: var(--ink-3);
+    --accent:      var(--hairline-light);
+    --accent-foreground: var(--ink);
     --border:      var(--hairline);
     --input:       var(--hairline);
-    --ring:        var(--accent);
+    --ring:        var(--brand);
 
     --bg:          var(--paper);
     --text:        var(--ink-2);
     --text-secondary: var(--ink-3);
-    --brand:       var(--accent);
-    --brand-hover: var(--accent-hover);
-    --brand-gradient: var(--accent);
+    --brand-gradient: var(--brand);
     --brand-navy:  var(--ink);
-    --brand-gold:  var(--accent);
+    --brand-gold:  var(--brand);
     --map-none:    #1e293b;
     --map-none-hover: #334155;
   }
@@ -299,17 +299,17 @@ h4 { font-size: var(--type-lg);  font-weight: 600; }
    LINKS
    ───────────────────────────────────────────────────────────────────────── */
 a {
-  color: var(--accent);
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent);
   font-weight: inherit;
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 a:hover {
-  color: var(--accent-hover);
-  text-decoration-color: var(--accent-hover);
+  color: var(--brand-hover);
+  text-decoration-color: var(--brand-hover);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -518,7 +518,7 @@ a:hover {
 .search-input::placeholder { color: var(--ink-3); }
 
 .search-input:focus {
-  border-color: var(--accent);
+  border-color: var(--brand);
   outline: none;
   box-shadow: none;
 }
@@ -691,8 +691,8 @@ a:hover {
 
 .hero-badge {
   background: transparent;
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
   font-size: var(--type-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -891,7 +891,7 @@ a:hover {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: conic-gradient(from 180deg, var(--accent) calc(var(--score) * 1%), var(--hairline) 0deg);
+  background: conic-gradient(from 180deg, var(--brand) calc(var(--score) * 1%), var(--hairline) 0deg);
   display: grid;
   place-items: center;
   margin-top: 0.6rem;
@@ -1039,8 +1039,8 @@ a:hover {
   padding: 0.3rem 0.6rem;
   font-size: var(--type-xs);
   background: transparent;
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
   border-radius: var(--radius);
   min-height: auto;
   opacity: 0;
@@ -1078,7 +1078,7 @@ select.search-input {
   padding-right: 2.2rem;
 }
 
-select.search-input:focus { border-color: var(--accent); background-color: var(--surface); }
+select.search-input:focus { border-color: var(--brand); background-color: var(--surface); }
 
 /* ─────────────────────────────────────────────────────────────────────────
    DETAIL PAGE — PROMISE LEDGER / TABLE
@@ -1321,7 +1321,7 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
   text-transform: uppercase;
   font-size: var(--type-xs);
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--brand);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -1344,8 +1344,8 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
 .file-upload-zone:hover,
 .file-upload-zone:focus-within,
 .file-upload-zone.dragover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 4%, var(--paper));
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 4%, var(--paper));
 }
 
 .file-upload-content {
@@ -1363,7 +1363,7 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
 .browse-button {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
@@ -1480,15 +1480,15 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.75rem 0.875rem;
-  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background: color-mix(in srgb, var(--brand) 6%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
   border-radius: var(--radius);
   font-size: var(--type-sm);
   color: var(--ink-2);
   line-height: 1.5;
   margin-bottom: 1rem;
 }
-.scope-notice-icon { flex-shrink: 0; font-size: 0.95rem; color: var(--accent); }
+.scope-notice-icon { flex-shrink: 0; font-size: 0.95rem; color: var(--brand); }
 
 /* ─────────────────────────────────────────────────────────────────────────
    EMPTY STATE
@@ -1737,7 +1737,7 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
   padding: 0.75rem 0.875rem;
   transition: border-color 0.15s;
 }
-.source-card:hover { border-color: var(--accent); }
+.source-card:hover { border-color: var(--brand); }
 
 .source-type-badge {
   display: inline-flex;
@@ -1804,7 +1804,7 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
   transition: width 0.8s ease-out;
   background: var(--done);
 }
-.progress-bar-fill.impact { background: var(--accent); }
+.progress-bar-fill.impact { background: var(--brand); }
 
 /* ─────────────────────────────────────────────────────────────────────────
    ACTIVE NAV INDICATOR
@@ -1816,7 +1816,7 @@ select.search-input:focus { border-color: var(--accent); background-color: var(-
   bottom: -2px;
   left: 0; right: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--brand);
   border-radius: 0;
 }
 

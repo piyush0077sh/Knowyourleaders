@@ -365,7 +365,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
                 href={evidence.url}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-mono font-medium text-foreground hover:text-accent transition-colors"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-mono font-medium text-foreground hover:text-brand transition-colors"
               >
                 Open document ↗
               </a>
@@ -436,7 +436,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
                                 href={evidence.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="font-mono text-[11px] text-foreground hover:text-accent underline underline-offset-2 transition-colors"
+                                className="font-mono text-[11px] text-foreground hover:text-brand underline underline-offset-2 transition-colors"
                               >
                                 {evidence.title} ↗
                               </a>
@@ -482,7 +482,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <a href={row.sourceLink} target="_blank" rel="noreferrer" className="font-mono text-xs text-foreground hover:text-accent underline">
+                      <a href={row.sourceLink} target="_blank" rel="noreferrer" className="font-mono text-xs text-foreground hover:text-brand underline">
                         Official document ↗
                       </a>
                     </TableCell>
@@ -535,7 +535,7 @@ export default function ConstituencyDetail({ constituency }: ConstituencyDetailP
                   </div>
                   <div className="font-medium text-foreground">{ev.title}</div>
                   <p className="text-muted-foreground">{ev.summary}</p>
-                  <a href={ev.url} target="_blank" rel="noreferrer" className="inline-block pt-1 font-mono text-foreground hover:text-accent underline">
+                  <a href={ev.url} target="_blank" rel="noreferrer" className="inline-block pt-1 font-mono text-foreground hover:text-brand underline">
                     Open filing ↗
                   </a>
                 </div>
